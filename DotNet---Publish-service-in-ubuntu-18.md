@@ -1,12 +1,12 @@
 # 1. Create systemd unit, put into file /etc/systemd/system/my-service-name.service
-`
+```
 
 [Unit]
 Description=Example .NET Web API App running on Ubuntu
 
 [Service]
 WorkingDirectory=/var/www/my-service-name
-ExecStart=/usr/bin/dotnet /var/www/my-service-name/App.WebApi.dll
+ExecStart=/usr/bin/dotnet /var/www/my-service-name/App.dll
 Restart=always
 ##### Restart service after 10 seconds if the dotnet service crashes:
 RestartSec=10
@@ -19,7 +19,7 @@ Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
 [Install]
 WantedBy=multi-user.target
 
-`
+```
 
 2. Enable service "systemctl enable my-service-name"
 3. Start service "systemctl start my-service-name"
@@ -33,7 +33,7 @@ WantedBy=multi-user.target
 # Add to Nginx
 
 1. Add file to folder /etc/nginx/sites-enabled/my-service-name
-===== Start Content =====
+```
 server {
         server_name my-service-name.domain.root;
         location / {
@@ -57,7 +57,7 @@ server {
 }
 
 
-===== End Content =====
+```
 
 2. Check nginx config "nginx -t"
 3. Restart nginx "service nginx restart"
