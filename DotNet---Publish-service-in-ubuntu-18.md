@@ -1,6 +1,6 @@
-#1. Create systemd unit, put into file /etc/systemd/system/my-service-name.service
+# 1. Create systemd unit, put into file /etc/systemd/system/my-service-name.service
+`
 
-===== Begin content =====
 [Unit]
 Description=Example .NET Web API App running on Ubuntu
 
@@ -19,8 +19,7 @@ Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
 [Install]
 WantedBy=multi-user.target
 
-
-===== End Content =====
+`
 
 2. Enable service "systemctl enable my-service-name"
 3. Start service "systemctl start my-service-name"
